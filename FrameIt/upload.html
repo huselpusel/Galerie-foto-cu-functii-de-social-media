@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Încarcă Imagine - FrameIt</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+    #login-error {
+        position: fixed;
+        top: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #a94442;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 16px;
+        text-align: center;
+        z-index: 9999;
+        opacity: 0;
+        pointer-events: none;
+    }
+    #login-error.success {
+        background: #3c763d;
+    }
+    #login-error.show {
+        animation: fadeInOut 3s ease forwards;
+    }
+    @keyframes fadeInOut {
+        0% { opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { opacity: 0; }
+    }
+    </style>
+</head>
+<body>
+
+    
+    <div id="navbar-container"></div>
+    <div id="login-error"></div>
+
+    <div class="container">
+        <h2>Încarcă o imagine</h2>
+        <form id="upload-form" action="php/upload.php" method="POST" enctype="multipart/form-data">
+            <input type="text" name="image_name" placeholder="Nume imagine" required>
+            <input type="file" name="image" required>
+            <input type="text" name="description" placeholder="Descriere (opțional)">
+            <input type="text" name="tags" placeholder="Tag-uri (ex: peisaj, natură)">
+            <button type="submit">Încarcă</button>
+        </form>
+
+        <p><a href="gallery.html">Vezi galeria</a></p>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+    $(document).ready(function () {
+        $("#navbar-container").load("php/navbar.php");
+
+        const params = new URLSearchParams(window.location.search);
+        const errorMsg = params.get("error");
+        const successMsg = params.get("success");
+
+        if (errorMsg || successMsg) {
+            const errorBox = document.getElementById("login-error");
+            errorBox.textContent = decodeURIComponent((errorMsg || successMsg).replace(/\+/g, " "));
+            if (successMsg) errorBox.classList.add("success");
+            errorBox.classList.add("show");
+        }
+    });
+    </script>
+</body>
+</html>

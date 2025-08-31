@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FrameIt - Acasă</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body > 
+    <div class="home-container">
+        <div class="overlay"></div>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <a class="navbar-brand" href="#">FrameIt</a>
+            <div class="ml-auto">
+                <a class="btn btn-danger" href="login.html">Sign In</a>
+            </div>
+        </nav>
+        <div class="home-content">
+            <h1>Încarcă și descoperă imagini unice</h1>
+            <p>Alătură-te comunității noastre și explorează galeriile foto.</p>
+            <a class="btn btn-lg btn-danger" href="register.html">Înregistrează-te</a>
+        </div>
+    </div>
+
+
+
+<div class="faq-section">
+    <h2 class="faq-title">Întrebări frecvente</h2>
+    <div class="faq-container">
+        <div class="faq-item">
+            <button class="faq-question">De ce să folosesc FrameIt? <span class="faq-toggle">+</span></button>
+            <div class="faq-answer">FrameIt este o platformă modernă unde îți poți încărca și explora imagini unice, fără reclame și fără restricții.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">FrameIt este gratuit? <span class="faq-toggle">+</span></button>
+            <div class="faq-answer">Da, platforma este complet gratuită. Te poți înregistra și începe să încarci imagini imediat.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Pot interacționa cu alte persoane? <span class="faq-toggle">+</span></button>
+            <div class="faq-answer">Da, poți aprecia și comenta imaginile altor utilizatori pentru a descoperi artiști noi.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Pot folosi FrameIt dacă nu sunt fotograf profesionist? <span class="faq-toggle">+</span></button>
+            <div class="faq-answer">Desigur! FrameIt este pentru oricine iubește imaginile și vrea să împărtășească momente sau creații cu alții.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Cum mă ajută FrameIt să îmi expun creațiile?
+                <span class="faq-toggle">+</span></button>
+            <div class="faq-answer">Poți să îți creezi o galerie personalizată, să îți etichetezi imaginile și să le împărtășești cu alți utilizatori interesați de artă și fotografie.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Cum pot începe? <span class="faq-toggle">+</span></button>
+            <div class="faq-answer">Creează un cont, încarcă prima ta imagine și explorează galeriile comunității!</div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(item => {
+        const question = item.querySelector(".faq-question");
+        const answer = item.querySelector(".faq-answer");
+        const toggle = item.querySelector(".faq-toggle");
+
+        question.addEventListener("click", function() {
+            const isOpen = answer.style.display === "block";
+
+            
+            document.querySelectorAll(".faq-answer").forEach(ans => ans.style.display = "none");
+            document.querySelectorAll(".faq-toggle").forEach(tog => tog.innerText = "+");
+
+            if (!isOpen) {
+                answer.style.display = "block";
+                toggle.innerText = "×"; 
+            }
+        });
+    });
+});
+
+
+
+    </script>
+    
+
+
+</body>
+</html>

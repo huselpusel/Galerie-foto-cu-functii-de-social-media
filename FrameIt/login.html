@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Autentificare - FrameIt</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<style>
+#login-error {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #a94442;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+}
+#login-error.show {
+    animation: fadeInOut 3s ease forwards;
+}
+@keyframes fadeInOut {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; }
+}
+</style>
+
+
+<body> <body style="overflow: hidden;">
+
+    <nav class="navbar2">
+        <a class="navbar-brand2" href="index.html">FrameIt</a>
+    </nav>
+
+    <div id="login-error"></div>
+
+
+    <div class="container">
+        <h2>Autentificare</h2>
+        <form action="http://localhost:8888/frameit/php/login.php" method="post">
+            <input type="text" name="login_identifier" placeholder="Username sau Email" required>
+            <input type="password" name="password" placeholder="Parolă" required>
+            <div class="remember-me">
+                
+            </div>
+            <button type="submit">Autentificare</button>
+        </form>
+        <p>Nu ai cont? <a href="register.html">Înregistrează-te</a></p>
+    </div>
+</body>
+
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const errorMsg = params.get("error");
+
+    if (errorMsg) {
+        const errorBox = document.getElementById("login-error");
+        errorBox.textContent = decodeURIComponent(errorMsg.replace(/\+/g, " "));
+        errorBox.classList.add("show");
+    }
+});
+</script>
+
+
+</html>

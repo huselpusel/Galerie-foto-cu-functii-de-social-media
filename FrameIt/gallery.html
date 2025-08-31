@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Galerie Foto - FrameIt</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+
+<div id="navbar-container"></div>
+<script>
+    $(document).ready(function () {
+        $("#navbar-container").load("php/navbar.php");
+    });
+</script>
+
+
+<div class="gallery-container">
+
+    
+    <div class="filters-wrapper">
+        <label for="tagFilter">🔖</label>
+        <select id="tagFilter">
+            <option value="">Toate tag-urile</option>
+        </select>
+
+        <label for="sortOrder">📊</label>
+        <select id="sortOrder">
+            <option value="recent">Cele mai noi</option>
+            <option value="oldest">Cele mai vechi</option>
+            <option value="likes">Cele mai apreciate</option>
+            <option value="comments">Cele mai comentate</option>
+        </select>
+
+        <input type="text" id="searchInput" placeholder="🔍 Caută imagine...">
+    </div>
+
+    
+    <div class="gallery" id="gallery"></div>
+</div>
+
+
+<script>
+    function loadTags() {
+        $.get("php/fetch_tags.php", function (data) {
+            $("#tagFilter").append(data);
+        });
+    }
+
+    function loadGallery(tag = '', sort = 'recent', search = '') {
+        $.get("php/fetch_images.php", {
+            galleryType: "public",
+            tag: tag,
+            sort: sort,
+            search: search
+        }, function (data) {
+            $("#gallery").html(data);
+        });
+    }
+
+    function reloadGallery() {
+        const tag = $("#tagFilter").val();
+        const sort = $("#sortOrder").val();
+        const search = $("#searchInput").val();
+        loadGallery(tag, sort, search);
+    }
+
+    $(document).ready(function () {
+        loadTags();
+        loadGallery();
+
+        $("#tagFilter, #sortOrder").on("change", reloadGallery);
+        $("#searchInput").on("keyup", reloadGallery);
+    });
+</script>
+
+</body>
+</html>
